@@ -14,6 +14,7 @@ const CONNECTORS = {
     googleDrive: require('./connectors/googleDrive'),
     oneDrive: require('./connectors/oneDrive'),
     dropbox: require('./connectors/dropbox'),
+    baidu: require('./connectors/baidu'),
     webdav: require('./connectors/webdav'),
 };
 
@@ -40,6 +41,7 @@ let pass = null;  // aborts the running pass
 let rerun = false;
 let choosing = false;  // the folder page is open
 let folderMove = null;  // { done, total }, total null when the move is one step
+let signInCode = null;  // shown while a sign-in waits for approval in the browser
 let phase = 'idle';
 let lastError = null;
 let progress = null;
@@ -94,6 +96,7 @@ function publicState() {
         canChooseFolder: Boolean(cloud && cloud.chooseFolder),
         notice: cloud && cloud.notice ? cloud.notice() : null,
         folderMove,
+        signInCode,
         account: settings.cloudAccount,
         backupsPerGame: settings.cloudBackupsPerGame,
         device: getDevice(),
@@ -130,13 +133,19 @@ function forgetRemote() {
 // details: what a sign-in form holds, for storage without a browser sign-in
 async function connect(connectorId, details) {
     const candidate = CONNECTORS[connectorId]();
+    const showCode = (code) => {
+        signInCode = code;
+        notify();
+    };
     let account;
     try {
-        ({ account } = await candidate.check({ interactive: true, details }));
+        ({ account } = await candidate.check({ interactive: true, details, showCode }));
     } catch (error) {
         // Drop a half-finished sign-in so the next try starts fresh
         if (candidate.disconnect) await candidate.disconnect().catch(() => { });
         throw error;
+    } finally {
+        signInCode = null;
     }
 
     await saveSettings({ cloudConnector: connectorId, cloudAccount: account });

@@ -497,6 +497,11 @@
                                         <img data-svg="dropbox" alt="" class="size-7 shrink-0">
                                         <span data-i18n="cloud.storage_dropbox"><span class="text-content">Dropbox</span></span>
                                     </button>
+                                    <button type="button" role="radio" aria-checked="false" data-storage="baidu"
+                                        class="select-none flex items-center gap-3 p-3 rounded-lg border-2 border-gray-200 bg-gray-50 text-sm font-medium text-gray-900 hover:border-gray-300 aria-checked:border-blue-600 disabled:cursor-not-allowed disabled:opacity-60 dark:border-gray-600 dark:bg-gray-600 dark:text-white dark:hover:border-gray-500 dark:aria-checked:border-blue-500">
+                                        <img data-svg="baidu-netdisk" alt="" class="size-7 shrink-0">
+                                        <span data-i18n="cloud.storage_baidu"><span class="text-content">Baidu Netdisk</span></span>
+                                    </button>
                                     <button type="button" role="radio" aria-checked="false" data-storage="webdav"
                                         class="select-none flex items-center gap-3 p-3 rounded-lg border-2 border-gray-200 bg-gray-50 text-sm font-medium text-gray-900 hover:border-gray-300 aria-checked:border-blue-600 disabled:cursor-not-allowed disabled:opacity-60 dark:border-gray-600 dark:bg-gray-600 dark:text-white dark:hover:border-gray-500 dark:aria-checked:border-blue-500">
                                         <img data-svg="webdav" alt="" class="size-7 shrink-0">
@@ -518,6 +523,11 @@
                                     class="hidden select-none font-medium rounded-lg text-sm px-5 py-2.5 mb-5 border border-gray-300 bg-white text-gray-900 hover:bg-gray-100 dark:border-gray-500 dark:bg-gray-800 dark:text-white dark:hover:bg-gray-900">
                                     <img data-svg="dropbox" alt="" class="inline-block size-4.5 mr-2 -mt-0.5">
                                     <span class="text-content">Sign in with Dropbox</span>
+                                </button>
+                                <button type="button" data-cloud-sign-in="baidu" data-i18n="cloud.baidu_sign_in"
+                                    class="hidden select-none font-medium rounded-lg text-sm px-5 py-2.5 mb-5 border border-gray-300 bg-white text-gray-900 hover:bg-gray-100 dark:border-gray-500 dark:bg-gray-800 dark:text-white dark:hover:bg-gray-900">
+                                    <img data-svg="baidu" alt="" class="inline-block size-4.5 mr-2 -mt-0.5">
+                                    <span class="text-content">Sign in with Baidu</span>
                                 </button>
                                 <!-- Signed in with a form rather than in the browser -->
                                 <form id="settings-cloud-webdav" class="hidden mb-5" autocomplete="off" novalidate>
@@ -587,7 +597,7 @@
                                             class="hidden mt-1 text-sm text-start text-blue-600 enabled:hover:underline disabled:text-gray-700 disabled:cursor-default dark:text-blue-400 dark:disabled:text-gray-300 break-all">
                                             <i class="fa-solid fa-folder-open mr-1"></i><span id="settings-cloud-location"></span>
                                         </button>
-                                        <div id="settings-cloud-status" class="mt-1 text-sm text-gray-500 dark:text-gray-400 break-all"></div>
+                                        <div id="settings-cloud-status" class="mt-1 text-sm text-gray-500 dark:text-gray-400 wrap-break-word"></div>
                                     </div>
                                 </div>
                                 <div id="settings-cloud-notice" class="hidden items-start gap-2 mt-3 p-3 rounded-lg border text-sm bg-amber-50 border-amber-200 text-amber-800 dark:bg-amber-900/40 dark:border-amber-800 dark:text-amber-200">

@@ -297,10 +297,13 @@
         "storage_googleDrive": "Google Drive",
         "storage_oneDrive": "OneDrive",
         "storage_dropbox": "Dropbox",
+        "storage_baidu": "Baidu Netdisk",
         "google_sign_in": "Entrar com o Google",
         "microsoft_sign_in": "Entrar com a Microsoft",
         "dropbox_sign_in": "Entrar com o Dropbox",
+        "baidu_sign_in": "Entrar com o Baidu",
         "sign_in_waiting": "Conclua o login no navegador...",
+        "sign_in_code": "Conclua o login no navegador... Código: {{code}}",
         "target": "{{storage}} ({{account}})",
         "cancel": "Cancelar",
         "sign_in_expired": "O login expirou. Desconecte e entre novamente.",
@@ -371,6 +374,8 @@
         "webdav_redirected": "O servidor encaminha este endereço para {{address}}. Use esse endereço.",
         "webdav_busy": "O servidor está ocupado ou limitando pedidos; a sincronização tentará de novo mais tarde ({{answer}})",
         "moving_folder": "Movendo a pasta...",
-        "moving_folder_progress": "Movendo a pasta... {{done}} de {{total}}"
+        "moving_folder_progress": "Movendo a pasta... {{done}} de {{total}}",
+        "baidu_busy": "O Baidu Netdisk está ocupado ou limitando pedidos; a sincronização tentará de novo mais tarde ({{answer}})",
+        "baidu_user_limit": "O Baidu Netdisk permite que este app conecte apenas 10 contas até que o Baidu o aprove"
     }
 }

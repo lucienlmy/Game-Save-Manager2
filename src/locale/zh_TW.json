@@ -297,10 +297,13 @@
         "storage_googleDrive": "Google 雲端硬碟",
         "storage_oneDrive": "OneDrive",
         "storage_dropbox": "Dropbox",
+        "storage_baidu": "百度網盤",
         "google_sign_in": "使用 Google 帳戶登入",
         "microsoft_sign_in": "使用 Microsoft 帳戶登入",
         "dropbox_sign_in": "使用 Dropbox 帳戶登入",
+        "baidu_sign_in": "使用百度帳戶登入",
         "sign_in_waiting": "請在瀏覽器中完成登入...",
+        "sign_in_code": "請在瀏覽器中完成登入... 授權碼：{{code}}",
         "target": "{{storage}}（{{account}}）",
         "cancel": "取消",
         "sign_in_expired": "登入已過期，請中斷連線後重新登入。",
@@ -371,6 +374,8 @@
         "webdav_redirected": "伺服器將此位址轉到了 {{address}}。請改用該位址。",
         "webdav_busy": "伺服器忙碌或正在限制請求次數，稍後會再次同步（{{answer}}）",
         "moving_folder": "正在移動資料夾...",
-        "moving_folder_progress": "正在移動資料夾... {{done}}/{{total}}"
+        "moving_folder_progress": "正在移動資料夾... {{done}}/{{total}}",
+        "baidu_busy": "百度網盤忙碌或正在限制請求次數，稍後會再次同步（{{answer}}）",
+        "baidu_user_limit": "在百度審核通過之前，此應用程式最多只能連接 10 個百度帳戶"
     }
 }

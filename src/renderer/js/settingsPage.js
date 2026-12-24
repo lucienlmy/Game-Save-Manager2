@@ -214,6 +214,12 @@ async function setWaiting(mode) {
 }
 
 async function renderCloud() {
+    // A code to enter if the browser asks for it (Baidu)
+    const code = cloudState && cloudState.signInCode;
+    if (code && !element('cloud-waiting').classList.contains('hidden')) {
+        element('cloud-waiting-text').querySelector('.text-content').innerText = await window.i18n.translate('cloud.sign_in_code', { code });
+    }
+
     const connected = Boolean(cloudState && cloudState.connector);
     element('cloud-setup').classList.toggle('hidden', connected);
     element('cloud-connected').classList.toggle('hidden', !connected);

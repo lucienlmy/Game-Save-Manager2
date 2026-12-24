@@ -297,10 +297,13 @@
         "storage_googleDrive": "Google Drive",
         "storage_oneDrive": "OneDrive",
         "storage_dropbox": "Dropbox",
+        "storage_baidu": "Baidu Netdisk",
         "google_sign_in": "Sign in with Google",
         "microsoft_sign_in": "Sign in with Microsoft",
         "dropbox_sign_in": "Sign in with Dropbox",
+        "baidu_sign_in": "Sign in with Baidu",
         "sign_in_waiting": "Finish signing in in your browser...",
+        "sign_in_code": "Finish signing in in your browser... Code: {{code}}",
         "target": "{{storage}} ({{account}})",
         "cancel": "Cancel",
         "sign_in_expired": "Sign-in has expired. Disconnect and sign in again.",
@@ -371,6 +374,8 @@
         "webdav_redirected": "The server sends this address on to {{address}}. Use that address instead.",
         "webdav_busy": "The server is busy or limiting requests, so sync will try again later ({{answer}})",
         "moving_folder": "Moving the folder...",
-        "moving_folder_progress": "Moving the folder... {{done}} of {{total}}"
+        "moving_folder_progress": "Moving the folder... {{done}} of {{total}}",
+        "baidu_busy": "Baidu Netdisk is busy or limiting requests, so sync will try again later ({{answer}})",
+        "baidu_user_limit": "Baidu Netdisk lets this app connect only 10 accounts until Baidu approves it"
     }
 }

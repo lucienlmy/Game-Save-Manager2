@@ -76,6 +76,20 @@ function browserTrip(answer, open, port = 0) {
     });
 }
 
+// A sign-in approved without coming back to the app (a device code), cancelled like a browser trip
+function signInWait(wait) {
+    if (pendingSignIn) pendingSignIn();
+
+    const controller = new AbortController();
+    const cancel = () => controller.abort();
+    pendingSignIn = cancel;
+    return wait(controller.signal).catch((error) => {
+        throw controller.signal.aborted ? Object.assign(new Error(i18next.t('cloud.sign_in_cancelled')), { cancelled: true }) : error;
+    }).finally(() => {
+        if (pendingSignIn === cancel) pendingSignIn = null;
+    });
+}
+
 const HTML = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', Connection: 'close' };
 
 let logo = '';
@@ -302,6 +316,7 @@ module.exports = {
     tokenStore,
     pkce,
     browserTrip,
+    signInWait,
     chooseFolderInBrowser,
     cancelBrowserTrip: () => {
         if (pendingSignIn) pendingSignIn();
